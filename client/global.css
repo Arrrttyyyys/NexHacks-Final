@@ -1,0 +1,174 @@
+/** @import must precede all other statements */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 80%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 80%;
+
+    /* Chatbot specific colors */
+    --status-ok: 142 71.8% 29.2%;
+    --status-error: 0 84.2% 60.2%;
+    --status-running: 38 92.1% 50.2%;
+    --status-queued: 215.4 16.3% 46.9%;
+
+    /* Market colors */
+    --price-yes: 142 71.8% 29.2%;
+    --price-no: 0 84.2% 60.2%;
+    --price-neutral: 215.4 16.3% 46.9%;
+  }
+
+  .dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
+
+    --secondary: 0 0% 10%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 10%;
+    --muted-foreground: 0 0% 70%;
+
+    --accent: 0 0% 15%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 80%;
+    --sidebar-background: 0 0% 5%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 0 0% 10%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 0 0% 80%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  :where(p, span, li, h1, h2, h3, h4, h5, h6, a, button, label, td, th) {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  pre,
+  code {
+    overflow-x: auto;
+    white-space: pre;
+  }
+
+  /* Override common Tailwind color classes to use black theme */
+  .bg-white {
+    @apply bg-card;
+  }
+
+  .bg-gray-50 {
+    @apply bg-muted;
+  }
+
+  .bg-gray-100 {
+    @apply bg-secondary;
+  }
+
+  .bg-blue-50 {
+    @apply bg-secondary;
+  }
+
+  .border-blue-200,
+  .border-blue-100 {
+    @apply border-border;
+  }
+
+  .text-blue-900 {
+    @apply text-foreground;
+  }
+
+  .text-green-700,
+  .text-blue-700,
+  .text-purple-700,
+  .text-indigo-700,
+  .text-yellow-700,
+  .text-orange-700 {
+    @apply text-foreground;
+  }
+
+  .hover\:bg-gray-50:hover {
+    @apply hover:bg-secondary;
+  }
+
+  .hover\:bg-white:hover {
+    @apply hover:bg-card;
+  }
+
+  /* Override slate/gray gradient backgrounds */
+  .bg-gradient-to-br.from-slate-50.to-slate-100,
+  .from-slate-50,
+  .to-slate-100 {
+    @apply bg-background;
+  }
+}
